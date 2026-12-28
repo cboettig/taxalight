@@ -1,5 +1,5 @@
 Package: taxalight
-Version: 0.1.5
+Version: 0.1.6
 Title: A Lightweight and Lightning-Fast Taxonomic Naming Interface
 Description: Creates a local Lightning Memory-Mapped Database ('LMDB') 
              of many commonly used taxonomic authorities
@@ -37,7 +37,7 @@ Suggests:
     utf8,
     crayon
 URL: https://github.com/cboettig/taxalight
-BugReports: https://github.com/cboettig/taxalight
+BugReports: https://github.com/cboettig/taxalight/issues
 Language: en-US
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.1.1

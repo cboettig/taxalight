@@ -214,7 +214,7 @@ of the data provenance which generates the standard-format tables
 imported by `taxalight` (and `taxadb`) from the original data published
 by the naming providers. All data and scripts are identified by
 content-based identifiers, which can be resolved by
-<https://hash-archive.org> or the R package, `contentid`. This provides
+the R package `contentid`. This provides
 several benefits over resolving data from a URL source:
 
 1.  We have cryptographic certainty that we get the expected bytes every
