@@ -5,6 +5,14 @@ lmdb_init <- function(path) {
 }
 
 
+## Versions before 0.1.6 could leave an empty database after a failed download
+lmdb_has_data <- function(path) {
+  if(!file.exists(path)) return(FALSE)
+  db <- lmdb_init(path)
+  on.exit(db$close())
+  db$stat()[["entries"]] > 0
+}
+
 lmdb_read <- function(db, id, ...) {
   out <- db$mget(id, FALSE)
   lmdb_parse(out, ...)

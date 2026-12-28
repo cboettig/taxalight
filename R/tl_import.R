@@ -53,7 +53,14 @@ tl_import <- function(provider = getOption("tl_default_provider", "itis"),
                   paste(keys[is.na(dict[keys])], collapse= ", "),
                   "\n  checking for older versions."))
     
+    ## use only the most recent version available of each series
     tmp <- prov[prov$series %in% series, ]
+    tmp <- tmp[order(tmp$wasGeneratedAtTime, decreasing = TRUE), ]
+    tmp <- tmp[!duplicated(tmp$series), ]
+    if(nrow(tmp) == 0){
+      stop(paste0("no data available for provider '", provider, "'"),
+           call. = FALSE)
+    }
     keys <- tmp$key
     message(paste("  using", paste(keys, collapse= ", ")))
     dict <- tmp$id
@@ -73,19 +80,25 @@ tl_import <- function(provider = getOption("tl_default_provider", "itis"),
                   "",
                   registries = tl_registries(),
                   store=TRUE)
+  if(anyNA(paths)){
+    stop(paste0("could not download ",
+                paste(tablenames[is.na(paths)], collapse = ", "),
+                ". Please check your internet connection and try again."),
+         call. = FALSE)
+  }
   names(paths) <- tablenames
   paths
 }
 
 
-# Modified slightly from the defaults of `contentid`
-# Uses only hash-archive-style registries and local registries for now,
-# since content is too large for software-heritage and not in a DOI-repo
+# Look for the content in the local store and registry first. Otherwise use the
+# registry included in this package, which lists the download URL (GitHub
+# release assets of boettiger-lab/taxadb-cache) for each identifier in the
+# provenance record. `contentid` verifies the checksum of all downloads.
 tl_registries <- function(){
-  c("https://hash-archive.org",
-    "https://hash-archive.carlboettiger.info",
-    contentid::content_dir(),
-    file.path(contentid::content_dir(), "registry.tsv"))
+  c(contentid::content_dir(),
+    file.path(contentid::content_dir(), "registry.tsv"),
+    system.file("extdata", "registry.tsv", package = "taxalight"))
 }
 
 itis_test_data <-function(version = tl_latest_version()){

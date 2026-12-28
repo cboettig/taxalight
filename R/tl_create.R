@@ -28,15 +28,33 @@ tl_create <- function(provider = getOption("tl_default_provider", "itis"),
                       lines = 1e5L){
   
   schema <- "dwc" ## importer does not handle common names table yet
-  db <- lmdb_init(lmdb_path(provider, version, dir))
+  
+  ## Download first, so that a failed download does not leave an empty database
+  paths <- tl_import(provider, schema, version)
+  
+  path <- lmdb_path(provider, version, dir)
+  is_new <- !file.exists(path)
+  db <- lmdb_init(path)
   lambda <- function(chunk) lmdb_importer(chunk, db)
   
-  paths <- tl_import(provider, schema, version)
+  ## Do not leave an incomplete new database if the import fails
+  complete <- FALSE
+  on.exit({
+    if(!complete && is_new){
+      db$close()
+      unlink(path, recursive = TRUE)
+    }
+  })
   
   lapply(paths,
          process_chunks,
          lambda,
          lines = lines)
+  if(db$stat()[["entries"]] == 0){
+    stop(paste0("no taxonomic names could be imported for provider '",
+                provider, "'"), call. = FALSE)
+  }
+  complete <- TRUE
   
   invisible(db)
   
@@ -53,7 +71,10 @@ tl_create <- function(provider = getOption("tl_default_provider", "itis"),
 lmdb_importer <- function(df, db){
 
   ## Enforce standard column selection & order
-  df1 <- df[dwc_columns(names(df))]
+  ## Providers can lack some of the columns. Fill these with NA, since tl()
+  ## identifies columns by position.
+  df[setdiff(dwc_columns(), names(df))] <- NA_character_
+  df1 <- df[dwc_columns()]
     
   ## collapse columns with `\t`.  Is there a faster way?
   txt = do.call(function(...) paste(..., sep="\t"), df1)
@@ -65,7 +86,9 @@ lmdb_importer <- function(df, db){
 
   ## Also write scientificName as a key. Note: not unique,
   ## a name can be a synonym to multiple IDs, or both a syn and accepted name
-  lmdb_serialize(db, txt, paste(df1$genus, df1$specificEpithet))
+  binomial <- paste(df1$genus, df1$specificEpithet)
+  binomial[is.na(df1$genus) | is.na(df1$specificEpithet)] <- NA_character_
+  lmdb_serialize(db, txt, binomial)
 
   ## includes synonyms and non-synonyms
   lmdb_serialize(db, txt, df1$scientificName)

@@ -48,7 +48,7 @@ tl <- function(x,
                dir = tl_dir()){
 
   path <- lmdb_path(provider, version, dir)
-  if(!file.exists(path)){
+  if(!lmdb_has_data(path)){
     tl_create(provider = provider, version = version, dir = dir)
   }
 
