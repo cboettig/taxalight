@@ -31,7 +31,8 @@ get_ids <- function(name,
   df <- tl(name, provider, version, dir)
   
   vapply(name, function(x){
-    df <- df[df$scientificName == x, ]
+    ## OTT gives names in lower case
+    df <- df[df$scientificName %in% c(x, tolower(x)), ]
     
     if(nrow(df) < 1) return(NA_character_)
     

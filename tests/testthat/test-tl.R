@@ -41,3 +41,17 @@ test_that("get_names", {
 })
 
 
+
+test_that("get_ids finds names stored in lower case", {
+  skip_on_cran()
+  dir <- tempfile()
+  db <- lmdb_init(lmdb_path("ott", "2021", dir))
+  df <- data.frame(taxonID = c("OTT:770315", NA),
+                   scientificName = c("homo sapiens", "homo cafer"),
+                   acceptedNameUsageID = "OTT:770315",
+                   genus = "Homo", specificEpithet = "sapiens")
+  lmdb_importer(df, db)
+  db$close()
+  x <- get_ids("Homo sapiens", "ott", version = "2021", dir = dir)
+  expect_identical(unname(x), "OTT:770315")
+})
