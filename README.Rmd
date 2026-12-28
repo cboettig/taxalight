@@ -22,7 +22,9 @@ knitr::opts_chunk$set(
 [![CRAN status](https://www.r-pkg.org/badges/version/taxalight)](https://CRAN.R-project.org/package=taxalight)
 <!-- badges: end -->
 
-`taxalight` provides a lightweight, lightning fast query for resolving taxonomic identifiers to taxonomic names, and vice versa, by using a Lightning Memory Mapped Database backend. Compared to `taxadb`, it has few dependencies, fewer functions, and faster performance.  
+**For most uses, we recommend the [`taxadb`](https://docs.ropensci.org/taxadb/) package instead.** It provides more recent data, is faster for long lists of names, can select whole taxonomic groups, and does not need to build a local database first. `taxalight` remains useful for frequent lookups of one or a few names, where it responds within milliseconds. Its most recent data are from 2021 or 2022.
+
+`taxalight` provides a lightweight, lightning fast query for resolving taxonomic identifiers to taxonomic names, and vice versa, by using a Lightning Memory Mapped Database backend. Compared to `taxadb`, it has fewer dependencies and functions, and is faster for looking up a few names at a time.  
 
 If you just need to resolve scientific names to identifiers and vice versa, `taxalight` is a fast and simple option.  `taxalight` currently supports names from Integrated Taxonomic Information System (ITIS),  National Center for Biotechnology Information (NCBI), Global Biodiversity Information Facility (GBIF), Catalogue of Life (COL), and Open Tree Taxonomy (OTT). Like `taxadb`, `taxalight` uses annual stable version snapshots from these providers and presents the naming data in the simple and consistent tabular format of the Darwin Core Standard.
 

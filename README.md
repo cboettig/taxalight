@@ -11,10 +11,18 @@ status](https://github.com/cboettig/taxalight/workflows/R-CMD-check/badge.svg)](
 status](https://www.r-pkg.org/badges/version/taxalight)](https://CRAN.R-project.org/package=taxalight)
 <!-- badges: end -->
 
+**For most uses, we recommend the
+[`taxadb`](https://docs.ropensci.org/taxadb/) package instead.** It
+provides more recent data, is faster for long lists of names, can select
+whole taxonomic groups, and does not need to build a local database
+first. `taxalight` remains useful for frequent lookups of one or a few
+names, where it responds within milliseconds. Its most recent data are from 2021 or 2022.
+
 `taxalight` provides a lightweight, lightning fast query for resolving
 taxonomic identifiers to taxonomic names, and vice versa, by using a
 Lightning Memory Mapped Database backend. Compared to `taxadb`, it has
-few dependencies, fewer functions, and faster performance.
+fewer dependencies and functions, and is faster for looking up a few
+names at a time.
 
 If you just need to resolve scientific names to identifiers and vice
 versa, `taxalight` is a fast and simple option. `taxalight` currently

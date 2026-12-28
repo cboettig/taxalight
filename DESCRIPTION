@@ -9,10 +9,13 @@ Description: Creates a local Lightning Memory-Mapped Database ('LMDB')
              National Center for Biotechnology Information ('NCBI'),
              Global Biodiversity Information Facility ('GBIF'), 
              Catalogue of Life ('COL'), and Open Tree Taxonomy ('OTT'). 
-             Name and identifier resolution using 'LMDB' can
-             be hundreds of times faster than either relational databases or
-             internet-based queries. Precise data provenance information for
-             data derived from naming providers is also included.
+             Name and identifier resolution using 'LMDB' takes
+             milliseconds for a few names, much faster than internet-based queries.
+             Precise data provenance information for data derived from
+             naming providers is also included.
+             This package is best suited to frequent lookups of a few names. The
+             'taxadb' package provides more recent data and is recommended for
+             most other uses.
 Authors@R: c(
             person("Carl", "Boettiger", , "cboettig@gmail.com", c("aut", "cre"),
                    comment = c(ORCID = "0000-0002-1642-628X")),
