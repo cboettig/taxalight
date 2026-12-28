@@ -18,6 +18,7 @@
 * `get_ids()` now finds OTT names, which are in lower case. Previously it
   returned `NA` for species in OTT.
 * An import that yields no names is now an error.
+* The documentation now recommends the `taxadb` package for most uses.
 * Update the provenance record included for offline use.
 
 # taxalight 0.1.5
