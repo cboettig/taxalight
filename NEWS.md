@@ -13,6 +13,11 @@
   `tl_create()`.
 * If a provider has no data for the requested version, only its most recent
   version is imported. Previously all older versions were combined.
+* The 2022 table for COL is truncated and no longer used. The 2021 table is
+  imported instead.
+* `get_ids()` now finds OTT names, which are in lower case. Previously it
+  returned `NA` for species in OTT.
+* An import that yields no names is now an error.
 * Update the provenance record included for offline use.
 
 # taxalight 0.1.5

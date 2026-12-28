@@ -46,5 +46,11 @@ tl_provenance <- function(url =
   outputs$series <- gsub("\\.tsv\\.gz", "", outputs$title)
   outputs$series <- gsub("\\.tsv\\.bz2", "", outputs$series)
   outputs$key <- paste(outputs$version, outputs$series, sep="_")
-  outputs
+  outputs[!outputs$id %in% UNUSABLE_DATA, ]
 }
+
+## Published tables that cannot be used. The most recent other version is used.
+UNUSABLE_DATA <- c(
+  # 2022 dwc_col.tsv.gz is truncated
+  "hash://sha256/4c747aadb38f1ed8c2ad9edd7047e897707ea31717e4e5bd2067015fd9f156f4"
+)

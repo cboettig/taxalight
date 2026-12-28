@@ -83,3 +83,9 @@ test_that("columns stay aligned if a provider lacks some of them", {
   expect_true(is.na(x$infraspecificEpithet))
   expect_true(is.na(x$taxonomicStatus))
 })
+
+test_that("unusable tables are not listed", {
+  prov <- suppressWarnings(tl_provenance("not_a_url"))
+  expect_false("2022_dwc_col" %in% prov$key)
+  expect_true("2021_dwc_col" %in% prov$key)
+})
